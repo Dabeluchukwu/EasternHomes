@@ -1,14 +1,11 @@
-
-
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFAB from "@/components/layout/WhatsAppFAB";
-import { CartProvider } from "@/context/CartContext";
-import { Toaster } from "react-hot-toast";
+import ClientProviders from "@/components/layout/ClientProviders";
 
 export default function PublicLayout({ children }) {
   return (
-    <CartProvider>
+    <ClientProviders>
       <div className="min-h-screen flex flex-col bg-brand-white relative overflow-x-hidden">
         {/* Background blur blobs for glassmorphism */}
         <div className="fixed inset-0 -z-10 pointer-events-none">
@@ -21,8 +18,7 @@ export default function PublicLayout({ children }) {
         <main className="flex-1 pt-16">{children}</main>
         <Footer />
         <WhatsAppFAB />
-        <Toaster position="top-right" />
       </div>
-    </CartProvider>
+    </ClientProviders>
   );
 }
